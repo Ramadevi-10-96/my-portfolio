@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rama Devi | Full-Stack Developer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        /* Dark Mode (Default) */
+        body.dark {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            color: #ffffff;
+        }
+
+        /* Light Mode */
+        body.light {
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            color: #333333;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 12px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 1000;
+            font-size: 20px;
+            border: none;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        body.dark .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        body.light .theme-toggle {
+            background: rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        body.dark nav {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        body.light nav {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        body.dark nav ul li a {
+            color: white;
+        }
+
+        body.light nav ul li a {
+            color: #333;
+        }
+
+        nav ul li a:hover {
+            color: #4ecdc4;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 50px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        #home {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .typing-container {
+            font-size: 28px;
+            margin: 20px 0;
+            min-height: 70px;
+        }
+
+        .cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 18px;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .social-links a {
+            color: inherit;
+            font-size: 32px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #4ecdc4;
+            transform: translateY(-5px);
+        }
+
+        /* Projects Section */
+        #projects {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        body.light #projects {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .projects-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            width: 300px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        body.light .project-card {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-card h3 {
+            margin-bottom: 15px;
+            color: #4ecdc4;
+        }
+
+        .project-card p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .project-card small {
+            display: block;
+            margin-top: 15px;
+            opacity: 0.7;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            animation: fadeInUp 0.5s ease;
+            animation-fill-mode: both;
+        }
+
+        .skill-card:nth-child(1) { animation-delay: 0.1s; }
+        .skill-card:nth-child(2) { animation-delay: 0.2s; }
+        .skill-card:nth-child(3) { animation-delay: 0.3s; }
+        .skill-card:nth-child(4) { animation-delay: 0.4s; }
+        .skill-card:nth-child(5) { animation-delay: 0.5s; }
+        .skill-card:nth-child(6) { animation-delay: 0.6s; }
+        .skill-card:nth-child(7) { animation-delay: 0.7s; }
+        .skill-card:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .skill-card:hover {
+            transform: scale(1.1);
+        }
+
+        /* Contact Section */
+        #contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #contact-form input,
+        #contact-form textarea {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        body.dark #contact-form input,
+        body.dark #contact-form textarea {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        body.light #contact-form input,
+        body.light #contact-form textarea {
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        #contact-form button {
+            padding: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #contact-form button:hover {
+            transform: translateY(-3px);
+        }
+
+        #form-status {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Loading animation */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 18px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .typing-container {
+                font-size: 18px;
+            }
+            section {
+                padding: 80px 20px;
+            }
+            h2 {
+                font-size: 32px;
+            }
+        }
+
+        /* ============================================ */
+        /* CHATBOT STYLES - VERY VISIBLE */
+        /* ============================================ */
+        .chatbot-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 35px;
+            z-index: 1000;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            border: 2px solid white;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 5px 25px rgba(78, 205, 196, 0.3);
+            }
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 5px 35px rgba(78, 205, 196, 0.8);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 5px 25px rgba(78, 205, 196, 0.3);
+            }
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            animation: blink 1s infinite;
+            border: 2px solid white;
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 380px;
+            height: 520px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        body.dark .chatbot-window {
+            background: #1e1e2e;
+            color: white;
+        }
+
+        body.light .chatbot-window {
+            background: white;
+            color: #333;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .chatbot-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chatbot-avatar {
+            font-size: 35px;
+        }
+
+        .chatbot-title {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .chatbot-status {
+            font-size: 11px;
+            opacity: 0.95;
+        }
+
+        .chatbot-close {
+            background: rgba(255,255,255,0.25);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .chatbot-close:hover {
+            background: rgba(255,255,255,0.45);
+            transform: scale(1.05);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chatbot-message {
+            display: flex;
+        }
+
+        .chatbot-message.bot {
+            justify-content: flex-start;
+        }
+
+        .chatbot-message.user {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 85%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .chatbot-message.bot .message-bubble {
+            background: rgba(78, 205, 196, 0.2);
+            border-radius: 18px 18px 18px 5px;
+        }
+
+        body.dark .chatbot-message.bot .message-bubble {
+            background: rgba(78, 205, 196, 0.15);
+            color: #e0e0e0;
+        }
+
+        body.light .chatbot-message.bot .message-bubble {
+            background: #f0f0f0;
+        }
+
+        .chatbot-message.user .message-bubble {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border-radius: 18px 18px 5px 18px;
+        }
+
+        .chatbot-input-area {
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        body.dark .chatbot-input-area {
+            border-top-color: rgba(255,255,255,0.1);
+        }
+
+        .chatbot-input-area input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        body.dark .chatbot-input-area input {
+            background: #2a2a3e;
+            color: white;
+            border-color: #3a3a4e;
+        }
+
+        .chatbot-input-area button {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            border: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .chatbot-input-area button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Scrollbar styling */
+        .chatbot-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: #4ecdc4;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="dark">
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        🌙 Dark
+    </button>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">&lt;/&gt; RM</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero">
+            <h1>Hi, I'm <span class="highlight">Rama Devi</span></h1>
+            <div class="typing-container">
+                <span id="typing-text"></span><span class="cursor">|</span>
+            </div>
+            <p class="subtitle">Full-Stack Developer | Problem Solver | Tech Enthusiast</p>
+            <div class="social-links">
+                <a href="#" target="_blank">🐙</a>
+                <a href="#" target="_blank">💼</a>
+                <a href="#" target="_blank">🐦</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>📁 My Projects</h2>
+        <div id="projects-list" class="projects-grid">
+            <div class="loading">Loading amazing projects...</div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>⚡ Tech Stack</h2>
+        <div class="skills-grid">
+            <div class="skill-card">HTML5</div>
+            <div class="skill-card">CSS3</div>
+            <div class="skill-card">JavaScript</div>
+            <div class="skill-card">React.js</div>
+            <div class="skill-card">Node.js</div>
+            <div class="skill-card">Express.js</div>
+            <div class="skill-card">MongoDB</div>
+            <div class="skill-card">Git & GitHub</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>📧 Get In Touch</h2>
+        <form id="contact-form">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message ✨</button>
+            <div id="form-status"></div>
+        </form>
+    </section>
+
+    <!-- Chatbot Button (Very Visible - Pulsing) -->
+    <div class="chatbot-button" onclick="toggleChatbot()">
+        💬
+        <span class="chatbot-badge">✨</span>
+    </div>
+
+    <!-- Chatbot Window -->
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <div class="chatbot-header-left">
+                <span class="chatbot-avatar">🤖</span>
+                <div>
+                    <div class="chatbot-title">Portfolio Assistant</div>
+                    <div class="chatbot-status">🟢 Online - Ask me anything!</div>
+                </div>
+            </div>
+            <button class="chatbot-close" onclick="toggleChatbot()">✕</button>
+        </div>
+        
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chatbot-message bot">
+                <div class="message-bubble">
+                    👋 Hey there! I'm Rama's AI assistant.<br><br>
+                    Ask me:<br>
+                    💡 "What are your skills?"<br>
+                    💡 "Tell me about projects"<br>
+                    💡 "How to contact you?"
+                </div>
+            </div>
+        </div>
+        
+        <div class="chatbot-input-area">
+            <input type="text" id="chatbotInput" placeholder="Type your question..." onkeypress="handleChatKeyPress(event)">
+            <button onclick="sendChatMessage()">Send ➤</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // TYPING ANIMATION
+        // ============================================
+        const words = ["Full-Stack Developer", "Problem Solver", "Tech Enthusiast", "Creative Thinker"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+            let displayText = isDeleting ? 
+                currentWord.substring(0, charIndex - 1) : 
+                currentWord.substring(0, charIndex + 1);
+            
+            document.getElementById('typing-text').textContent = displayText;
+            
+            if (!isDeleting && charIndex === currentWord.length) {
+                isDeleting = true;
+                setTimeout(typeEffect, 2000);
+                return;
+            }
+            
+            if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                setTimeout(typeEffect, 500);
+                return;
+            }
+            
+            charIndex += isDeleting ? -1 : 1;
+            setTimeout(typeEffect, 100);
+        }
+        typeEffect();
+
+        // ============================================
+        // THEME TOGGLE (Dark/Light Mode)
+        // ============================================
+        function toggleTheme() {
+            const body = document.body;
+            const button = document.querySelector('.theme-toggle');
+            
+            if (body.classList.contains('dark')) {
+                body.classList.remove('dark');
+                body.classList.add('light');
+                button.innerHTML = '☀️ Light';
+            } else {
+                body.classList.remove('light');
+                body.classList.add('dark');
+                button.innerHTML = '🌙 Dark';
+            }
+        }
+
+        // ============================================
+        // LOAD PROJECTS FROM BACKEND
+        // UPDATED WITH YOUR REAL PROJECTS
+        // ============================================
+        async function loadProjects() {
+            try {
+                const response = await fetch('http://localhost:5000/api/projects');
+                const projects = await response.json();
+                
+                const container = document.getElementById('projects-list');
+                container.innerHTML = '';
+                
+                if (projects.length === 0) {
+                    container.innerHTML = '<div class="loading">No projects yet. Check back soon! 🚀</div>';
+                    return;
+                }
+                
+                projects.forEach(project => {
+                    container.innerHTML += `
+                        <div class="project-card">
+                            <h3>${project.title}</h3>
+                            <p>${project.description}</p>
+                            <small>🛠️ ${project.tech || 'Various Technologies'}</small>
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                console.log('Backend not running yet - showing my real projects');
+                // UPDATED: Your real projects are here
+                document.getElementById('projects-list').innerHTML = `
+                    <div class="project-card">
+                        <h3>🎁 Souvenir</h3>
+                        <p><strong>AI-Powered Gift Recommender</strong> with integrated women safety features. Provides personalized gift suggestions based on user preferences and ensures safe recommendations.</p>
+                        <small>🛠️ AI/ML, Python, JavaScript | 🛡️ Women Safety Features</small>
+                    </div>
+                    <div class="project-card">
+                        <h3>🏆 Sovirner</h3>
+                        <p>Hackathon project - AI-powered souvenir recommendation system with integrated features for travelers and gift seekers.</p>
+                        <small>🛠️ AI/ML, Full-Stack | 🏅 Hackathon Project</small>
+                    </div>
+                    <div class="project-card">
+                        <h3>💼 Full-Stack Intern at Thiranex</h3>
+                        <p>Currently working on full-stack development projects, building real-world web applications and gaining hands-on industry experience.</p>
+                        <small>🛠️ Node.js, Express, MongoDB, React</small>
+                    </div>
+                    <div class="project-card">
+                        <h3>📁 Personal Portfolio</h3>
+                        <p>Full-stack portfolio website with AI chatbot, dark/light mode, responsive design, and interactive features.</p>
+                        <small>🛠️ HTML, CSS, JavaScript, Node.js</small>
+                    </div>
+                `;
+            }
+        }
+
+        loadProjects();
+
+        // ============================================
+        // CONTACT FORM
+        // ============================================
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const status = document.getElementById('form-status');
+            status.textContent = 'Sending...';
+            status.style.color = '#4ecdc4';
+            
+            setTimeout(() => {
+                status.textContent = '✅ Message sent! I\'ll get back to you soon.';
+                document.getElementById('contact-form').reset();
+                setTimeout(() => status.textContent = '', 3000);
+            }, 1000);
+        });
+
+        // ============================================
+        // SMOOTH SCROLL FOR NAVIGATION
+        // ============================================
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ============================================
+        // CHATBOT FUNCTIONS
+        // ============================================
+        function toggleChatbot() {
+            const window = document.getElementById('chatbotWindow');
+            window.classList.toggle('active');
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatbotInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage(message, 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Get bot response after delay
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = getBotResponse(message);
+                addChatMessage(response, 'bot');
+            }, 500);
+        }
+
+        function addChatMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatbotMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chatbot-message ${sender}`;
+            messageDiv.innerHTML = `<div class="message-bubble">${text}</div>`;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatbotMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'chatbot-message bot';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `<div class="message-bubble">🤔 Thinking...</div>`;
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        function getBotResponse(question) {
+            const q = question.toLowerCase();
+            
+            if (q.includes('skill') || q.includes('tech') || q.includes('know') || q.includes('learn')) {
+                return "🎯 <strong>Rama Devi's Skills:</strong><br>• HTML5, CSS3, JavaScript<br>• React.js<br>• Node.js & Express.js<br>• MongoDB<br>• Git & GitHub<br><br>Currently learning more every day! 🚀";
+            }
+            else if (q.includes('project') || q.includes('work') || q.includes('build')) {
+                return "📁 <strong>My Projects:</strong><br>• Souvenir - AI Gift Recommender with Women Safety<br>• Sovirner - Hackathon Project<br>• Portfolio Website<br>• Full-stack work at Thiranex<br><br>Check the Projects section above! ✨";
+            }
+            else if (q.includes('souvenir')) {
+                return "🎁 <strong>Souvenir</strong> is my AI-powered gift recommender system with integrated women safety features. It provides personalized gift suggestions while ensuring user safety!";
+            }
+            else if (q.includes('sovirner')) {
+                return "🏆 <strong>Sovirner</strong> is my hackathon project - an AI-powered souvenir recommendation system built during a competitive hackathon!";
+            }
+            else if (q.includes('contact') || q.includes('email') || q.includes('reach') || q.includes('hire')) {
+                return "📧 <strong>Contact Rama Devi:</strong><br>• Use the contact form on this page<br>• GitHub (🐙 icon in header)<br>• LinkedIn (💼 icon in header)<br><br>I'll respond within 24 hours! 💌";
+            }
+            else if (q.includes('experience') || q.includes('intern') || q.includes('thiranex')) {
+                return "💼 <strong>Experience:</strong><br>Currently a Full-Stack Development Intern at <strong>Thiranex</strong>, building real-world web applications and gaining hands-on industry experience. 🎯";
+            }
+            else if (q.includes('hello') || q.includes('hi') || q.includes('hey') || q.includes('greeting')) {
+                return "👋 Hello! Thanks for visiting my portfolio! I'm excited to connect with you. Feel free to ask about my skills, projects, or how to reach me. What would you like to know? 💫";
+            }
+            else if (q.includes('thank')) {
+                return "🎉 You're very welcome! It's great to chat with you. Feel free to reach out through the contact form if you'd like to collaborate! 💪";
+            }
+            else if (q.includes('name') || q.includes('who')) {
+                return "👩‍💻 I'm <strong>Rama Devi</strong>, a passionate Full-Stack Developer and currently an intern at Thiranex. Nice to meet you! ✨";
+            }
+            else {
+                return "💡 <strong>I can help with:</strong><br>• Technical skills & expertise<br>• Current projects (Souvenir, Sovirner)<br>• Contact information<br>• Internship experience<br><br>Try asking: 'What are your skills?' or 'Tell me about Souvenir' 🤖";
+            }
+        }
+    </script>
+</body>
+</html>
